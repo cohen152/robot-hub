@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EGMS Robotics Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root">
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="centered">
+      <h1>EGMS Robotics Hub</h1>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="pin" placeholder="PIN">
+      <button id="login-btn">Login</button>
+      <p id="login-error" class="hidden">Invalid username or PIN</p>
+    </div>
+
+    <!-- MAIN HUB -->
+    <div id="hub-page" class="hidden">
+      <div class="top-bar">
+        <h2 id="welcome"></h2>
+        <button id="logout-btn">Logout</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn" data-tab="hub">🏠 Hub</button>
+        <button class="tab-btn" data-tab="chat">💬 Chat</button>
+        <button class="tab-btn" data-tab="calendar">📅 Calendar</button>
+        <button class="tab-btn" data-tab="admin">🛡️ Admin</button>
+      </div>
+
+      <div id="tab-content">
+
+        <!-- Hub Tab -->
+        <div id="hub-tab" class="tab hidden">
+          <h3>Posts</h3>
+          <div id="post-section">
+            <input type="text" id="new-post" placeholder="What's on your mind?">
+            <button id="add-post">Post</button>
+          </div>
+          <ul id="posts-list"></ul>
+
+          <h3>To-Do List</h3>
+          <div id="todo-section">
+            <input type="text" id="new-todo" placeholder="New to-do item">
+            <button id="add-todo">Add</button>
+          </div>
+          <ul id="todo-list"></ul>
+        </div>
+
+        <!-- Chat Tab -->
+        <div id="chat-tab" class="tab hidden">
+          <div class="chat-rooms">
+            <button class="room-btn" data-room="Coders">Coders</button>
+            <button class="room-btn" data-room="Business Managers">Business Managers</button>
+            <button class="room-btn" data-room="CAD">CAD</button>
+            <button class="room-btn" data-room="Builders">Builders</button>
+          </div>
+          <div id="chat-window">
+            <ul id="messages-list"></ul>
+            <input type="text" id="chat-input" placeholder="Type a message">
+            <button id="send-message">Send</button>
+          </div>
+        </div>
+
+        <!-- Calendar Tab -->
+        <div id="calendar-tab" class="tab hidden">
+          <input type="date" id="calendar-date">
+          <div id="events-list"></div>
+          <input type="text" id="new-event-title" placeholder="Event Title">
+          <input type="text" id="new-event-location" placeholder="Location">
+          <button id="add-event">Add Event</button>
+        </div>
+
+        <!-- Admin Tab -->
+        <div id="admin-tab" class="tab hidden">
+          <h3>Users</h3>
+          <ul id="users-list"></ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
